@@ -9,6 +9,9 @@
 *.tfvars
 *.tfvars.json
 
+# Environment-specific backend configurations
+backend.hcl
+
 # Terraform plan files
 *.tfplan
 
