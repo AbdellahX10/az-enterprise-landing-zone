@@ -1,0 +1,16 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+organisation_management_group_name = "alz"
+
+allowed_locations = [
+  "uksouth",
+  "ukwest"
+]
+
+required_tags = [
+  "Environment",
+  "Owner",
+  "CostCenter"
+]
+
+enforce_policies = false
