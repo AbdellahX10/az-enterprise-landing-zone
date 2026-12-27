@@ -1,0 +1,44 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+location     = "uksouth"
+project_name = "alz"
+
+spokes = {
+  dev = {
+    environment   = "Development"
+    address_space = ["10.1.0.0/16"]
+
+    subnets = {
+      snet-app = {
+        address_prefixes = ["10.1.1.0/24"]
+      }
+
+      snet-private-endpoints = {
+        address_prefixes = ["10.1.2.0/24"]
+
+        private_endpoint_network_policies = "Disabled"
+      }
+    }
+  }
+
+  prod = {
+    environment   = "Production"
+    address_space = ["10.2.0.0/16"]
+
+    subnets = {
+      snet-app = {
+        address_prefixes = ["10.2.1.0/24"]
+      }
+
+      snet-private-endpoints = {
+        address_prefixes = ["10.2.2.0/24"]
+
+        private_endpoint_network_policies = "Disabled"
+      }
+    }
+  }
+}
+
+tags = {
+  Organisation = "Cloud&Co"
+}
