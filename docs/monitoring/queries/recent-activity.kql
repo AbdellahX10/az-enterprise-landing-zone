@@ -1,0 +1,9 @@
+AzureActivity
+| where TimeGenerated > ago(24h)
+| project TimeGenerated,
+          OperationNameValue,
+          ActivityStatusValue,
+          Caller,
+          ResourceGroup
+| order by TimeGenerated desc
+| take 50

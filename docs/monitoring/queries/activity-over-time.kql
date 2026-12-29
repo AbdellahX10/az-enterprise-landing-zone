@@ -1,0 +1,5 @@
+AzureActivity
+| where TimeGenerated > ago(7d)
+| summarize Operations = count()
+    by bin(TimeGenerated, 1h)
+| render timechart

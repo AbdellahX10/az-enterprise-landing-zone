@@ -1,0 +1,7 @@
+resource_group_name  = "rg-alz-tfstate-uksouth"
+storage_account_name = "YOUR-STORAGE-ACCOUNT-NAME"
+container_name       = "tfstate"
+key                  = "management.tfstate"
+
+use_azuread_auth = true
+use_cli          = true

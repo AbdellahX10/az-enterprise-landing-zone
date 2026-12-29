@@ -1,0 +1,11 @@
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where OperationNameValue in~ (
+    "Microsoft.Authorization/roleAssignments/write",
+    "Microsoft.Authorization/roleAssignments/delete"
+)
+| project TimeGenerated,
+          OperationNameValue,
+          Caller,
+          ActivityStatusValue
+| order by TimeGenerated desc

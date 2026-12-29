@@ -1,0 +1,5 @@
+AzureActivity
+| where TimeGenerated > ago(7d)
+| summarize OperationCount = count() by ResourceGroup
+| order by OperationCount desc
+| render barchart

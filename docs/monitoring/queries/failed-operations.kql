@@ -1,0 +1,8 @@
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where ActivityStatusValue in~ ("Failure", "Failed")
+| project TimeGenerated,
+          OperationNameValue,
+          ResourceGroup,
+          Caller
+| order by TimeGenerated desc

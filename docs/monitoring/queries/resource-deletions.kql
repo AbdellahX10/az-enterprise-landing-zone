@@ -1,0 +1,9 @@
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where OperationNameValue endswith "/delete"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated,
+          OperationNameValue,
+          ResourceGroup,
+          Caller
+| order by TimeGenerated desc
